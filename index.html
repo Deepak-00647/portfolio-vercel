@@ -941,32 +941,52 @@
             </div>
           </div>
 
-          <!-- Direct Message Composer -->
-          <div class="card contact-form-card">
-            <h3 class="form-title">Send a Quick Message</h3>
-            <p class="form-desc">This form generates a pre-formatted email to Deepak directly from your default mail client.</p>
-            
-            <form id="quick-contact-form" class="quick-form">
-              <div class="form-group">
-                <label for="sender-name">Your Name</label>
-                <input type="text" id="sender-name" class="form-input" placeholder="e.g. Recruiter / Collaborator" required />
-              </div>
+          <!-- Let's Connect Card -->
+          <div class="card connect-card">
+            <div class="connect-status-badge">
+              <span class="status-pulse-dot" aria-hidden="true"></span>
+              <span>Open to opportunities</span>
+            </div>
 
-              <div class="form-group">
-                <label for="sender-subject">Subject</label>
-                <input type="text" id="sender-subject" class="form-input" placeholder="e.g. Opportunity at XYZ Company / Inquiry" required />
-              </div>
+            <h3 class="connect-title">Let's Connect</h3>
+            <p class="connect-desc">Have an opportunity, project idea, or just want to talk? Feel free to reach out.</p>
 
-              <div class="form-group">
-                <label for="sender-message">Message</label>
-                <textarea id="sender-message" class="form-textarea" rows="4" placeholder="Type your message here..." required></textarea>
-              </div>
+            <div class="connect-email-pill">
+              <svg class="icon"><use href="#icon-mail"></use></svg>
+              <span>deepak15042006@gmail.com</span>
+            </div>
 
-              <button type="submit" class="btn btn-primary btn-block">
+            <div class="connect-actions">
+              <a href="mailto:deepak15042006@gmail.com" class="btn btn-primary connect-action-btn">
                 <svg class="icon"><use href="#icon-mail"></use></svg>
-                <span>Draft Email to Deepak</span>
+                <span>Email Me</span>
+              </a>
+              <button type="button" id="connect-copy-email" class="btn btn-secondary connect-action-btn" data-copy="deepak15042006@gmail.com">
+                <svg class="icon"><use href="#icon-copy"></use></svg>
+                <span class="connect-copy-label">Copy Email</span>
               </button>
-            </form>
+            </div>
+
+            <div id="connect-copy-toast" class="connect-copy-toast" role="status" aria-live="polite" aria-hidden="true">
+              <svg class="icon"><use href="#icon-check"></use></svg>
+              <span>Email copied to clipboard!</span>
+            </div>
+
+            <div class="connect-socials">
+              <span class="connect-socials-label">Connect on</span>
+              <div class="connect-social-links">
+                <a href="https://www.linkedin.com/in/deepak-a-000l647" target="_blank" rel="noopener noreferrer" class="connect-social-link linkedin-link">
+                  <svg class="icon"><use href="#icon-linkedin"></use></svg>
+                  <span>LinkedIn</span>
+                  <svg class="inline-ext-icon"><use href="#icon-external-link"></use></svg>
+                </a>
+                <a href="https://github.com/Deepak-00647" target="_blank" rel="noopener noreferrer" class="connect-social-link github-link">
+                  <svg class="icon"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                  <svg class="inline-ext-icon"><use href="#icon-external-link"></use></svg>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1074,6 +1094,9 @@
     <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
     </symbol>
     <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"/>

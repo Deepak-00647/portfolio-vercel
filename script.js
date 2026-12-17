@@ -172,48 +172,88 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateActiveNavLink, { passive: true });
 
   // --------------------------------------------------------------------------
-  // 6. COPY TO CLIPBOARD BUTTONS
+  // 6. COPY TO CLIPBOARD HELPERS & BUTTONS
   // --------------------------------------------------------------------------
+  async function copyTextToClipboard(text) {
+    if (!text) return false;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) {
+      console.error('Clipboard API failed, trying fallback:', err);
+    }
+
+    try {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.top = '0';
+      tempInput.style.left = '0';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.focus();
+      tempInput.select();
+      const succeeded = document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      return succeeded;
+    } catch (fallbackErr) {
+      console.error('Fallback copy failed:', fallbackErr);
+      return false;
+    }
+  }
+
   const copyButtons = document.querySelectorAll('.copy-btn');
 
   copyButtons.forEach((btn) => {
     btn.addEventListener('click', async () => {
       const textToCopy = btn.getAttribute('data-copy');
-      if (!textToCopy) return;
+      const copied = await copyTextToClipboard(textToCopy);
+      if (!copied) return;
 
-      try {
-        await navigator.clipboard.writeText(textToCopy);
-        btn.classList.add('copied');
-        const tooltip = btn.querySelector('.copy-tooltip');
-        if (tooltip) tooltip.textContent = 'Copied!';
+      btn.classList.add('copied');
+      const tooltip = btn.querySelector('.copy-tooltip');
+      if (tooltip) tooltip.textContent = 'Copied!';
 
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          if (tooltip) tooltip.textContent = 'Copy';
-        }, 2000);
-      } catch (err) {
-        console.error('Failed to copy to clipboard:', err);
-      }
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        if (tooltip) tooltip.textContent = 'Copy';
+      }, 2000);
     });
   });
 
   // --------------------------------------------------------------------------
-  // 7. QUICK CONTACT FORM
+  // 7. LET'S CONNECT CARD - COPY EMAIL WITH NOTIFICATION
   // --------------------------------------------------------------------------
-  const quickContactForm = document.getElementById('quick-contact-form');
+  const connectCopyBtn = document.getElementById('connect-copy-email');
+  const connectCopyToast = document.getElementById('connect-copy-toast');
+  let connectToastTimer = null;
 
-  if (quickContactForm) {
-    quickContactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+  if (connectCopyBtn) {
+    connectCopyBtn.addEventListener('click', async () => {
+      const emailToCopy = connectCopyBtn.getAttribute('data-copy');
+      const copied = await copyTextToClipboard(emailToCopy);
+      if (!copied) return;
 
-      const name = document.getElementById('sender-name')?.value.trim() || '';
-      const subject = document.getElementById('sender-subject')?.value.trim() || 'Portfolio Inquiry';
-      const message = document.getElementById('sender-message')?.value.trim() || '';
+      const label = connectCopyBtn.querySelector('.connect-copy-label');
+      connectCopyBtn.classList.add('copied');
+      if (label) label.textContent = 'Copied!';
+      if (connectCopyToast) {
+        connectCopyToast.classList.add('visible');
+        connectCopyToast.setAttribute('aria-hidden', 'false');
+      }
 
-      const bodyText = `Hi Deepak,\n\n${message}\n\nBest regards,\n${name}`;
-      const mailtoUrl = `mailto:deepak15042006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-
-      window.location.href = mailtoUrl;
+      clearTimeout(connectToastTimer);
+      connectToastTimer = setTimeout(() => {
+        connectCopyBtn.classList.remove('copied');
+        if (label) label.textContent = 'Copy Email';
+        if (connectCopyToast) {
+          connectCopyToast.classList.remove('visible');
+          connectCopyToast.setAttribute('aria-hidden', 'true');
+        }
+      }, 2500);
     });
   }
 
